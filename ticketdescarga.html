@@ -391,6 +391,11 @@
   function formatearHora(fechaHoraString) {
     if (!fechaHoraString) return '';
     
+    // AppSheet manda las horas con fecha 1899 y huso GMT-0416; al convertirlas
+    // se puede perder un minuto, así que se toma la hora tal como viene escrita
+    const directa = fechaHoraString.match(/(\d{1,2}):(\d{2}):\d{2}\s+GMT/);
+    if (directa) return `${directa[1].padStart(2, '0')}:${directa[2]}`;
+    
     try {
       // Intentar crear un objeto fecha
       const fecha = new Date(fechaHoraString);
