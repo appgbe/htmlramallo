@@ -115,7 +115,12 @@
             border-top: 1px solid #ccc;
         }
 
-        /* ---------- Declaración jurada kosher (2da página) ---------- */
+        /* ---------- Segunda copia del ticket ---------- */
+        .ticket-copia {
+            margin-top: 30px;
+        }
+
+        /* ---------- Declaración jurada kosher (última página) ---------- */
         .dj-page {
             display: none;               /* se muestra solo si dj=true */
             margin-top: 30px;
@@ -166,6 +171,15 @@
         }
 
         @media print {
+            .ticket {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .ticket-copia {
+                page-break-before: always;
+                break-before: page;
+                margin-top: 0;
+            }
             .dj-page.visible {
                 page-break-before: always;
                 break-before: page;
@@ -282,7 +296,7 @@
         </div>
     </div>
 
-    <!-- ---------- 2da página: Declaración jurada kosher ---------- -->
+    <!-- ---------- Última página: Declaración jurada kosher ---------- -->
     <div id="dj-page" class="dj-page">
         <h2 class="dj-title">DECLARACIÓN JURADA DE CARGAS PREVIAS – KOSHER</h2>
 
@@ -450,6 +464,16 @@
 document.getElementById("destino").innerHTML = getUrlParameter('destino');
 document.getElementById("cpe").innerHTML = getUrlParameter('cpe');
 document.getElementById("ctdg").innerHTML = getUrlParameter('ctdg');
+
+  // ---------- Segunda copia del ticket ----------
+  // Se imprime siempre: duplica el ticket ya completo, en otra hoja
+  (function () {
+    var original = document.querySelector('.ticket');
+    var copia = original.cloneNode(true);
+    copia.classList.add('ticket-copia');
+    copia.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    original.insertAdjacentElement('afterend', copia);
+  })();
 
   // ---------- Declaración jurada kosher ----------
   // Se activa con dj=true (también acepta DJ=, y valores 1 / si / sí / yes / verdadero)
